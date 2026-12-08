@@ -85,3 +85,197 @@ range(start（可省）,end,步伐（可省）)
 >>> list(range(0,10,3))
 0,3,6,9
 ```
+
+### match()
+```python
+def error(status):
+    match status:
+        case 400:
+            return "Bad"
+        case 404:
+            return "Not found"
+        case 401 | 402:
+            return "Not allowed"
+
+import enum from Enum #导入enum模块的Enum库
+class Color(Enum):
+    Red=0
+    Green=1
+    Black=2
+
+color=Color(input("enter your choice of red,green,black"))
+```
+
+### 定义函数
+```python
+>>> def fib(n):
+    """ 
+    文档字符串，也称为 docstring
+    """#可以被 Python 自动识别和读取
+
+>>> print(fib._doc_)
+文档字符串，也称为 docstring
+```
+- Local Enclosing Global Built-in (局部、外层函数、全局、内置变量或函数)
+- 不建议在函数内部直接给全局变量赋值
+```pyhton
+count = 10
+
+def test():
+    count = 20
+    print(count)
+
+test()
+print(count)
+```
+输出
+```python
+20
+10
+```
+Python 在函数内部遇到赋值语句时，默认将这个变量视为局部变量。
+
+- 如果想在函数内修改全局变量，使用global
+- 如果想修改外层函数的变量，使用nonlocal
+```python
+count = 10
+
+def test():
+    """
+    修改全局变量
+    """
+    global count
+    count = 20
+
+test()
+print(count)
+
+def outer():
+    """
+    修改外部函数变量
+    """
+    count = 10
+
+    def inner():
+        nonlocal count
+        count = 20
+
+    inner()
+    print(count)
+
+outer()
+```
+- Python 的参数传递机制更准确地说是共享对象传递（Call by Sharing），也常称为对象引用传递。
+- append() 尾部加入一个元素，即使是加入一个列表，列表也是以元素的形式整体添加
+- extend() 逐个添加
+```python
+>>> a=[1,2,3]
+>>> a.append([4,5])
+[1,2,3,[4,5]]
+>>> a.extend([4,5])
+[1,2,3,4,5]
+```
+- return 语句返回函数的值。return 语句不带表达式参数时，返回 None
+- 默认参数在函数定义时求值，只求值一次。
+```python
+i = 5
+
+def f(arg=i):
+    print(arg)
+
+i = 6
+
+f()    # 5
+f(10)  # 10
+f()    # 5
+```
+arg=i：定义函数时就确定默认参数值。
+```python
+i = 5
+
+def f():
+    print(i)
+
+i = 6 
+f() #6
+```
+ 默认值只计算一次。默认值为列表、字典或类实例等可变对象时，会产生与该规则不同的结果。
+```python
+def f(a, L=[]):
+    L.append(a)
+    return L
+
+print(f(1)) #[1]
+print(f(2)) #[1,2]
+print(f(3)) #[1,2,3]
+```
+不想在后续调用之间共享默认值时，应以如下方式编写函数：
+```python
+def f(a, L=None):
+    if L is None:
+        L = []
+    L.append(a)
+    return L
+```
+- 关键字参数
+```python
+def cheeseshop(kind, *arguments, **keywords):
+```
+| 参数 | 含义 | 接收什么 |
+|---|---|---|
+| `kind` | 普通参数 | 一个指定的值 |
+| `*arguments` | 可变位置参数 | 多个位置参数，打包成元组 |
+| `**keywords` | 可变关键字参数 | 多个关键字参数，打包成字典 |
+
+| 数据结构 |访问方式 | 是否可修改 | 形式 |
+|---|---|---|---|
+|list 列表|索引|是| [1,2,3]
+|tuple 元组|索引|否| (1,2,3)
+|dict 字典|键key|是| {'name':'小明','age':8}
+
+### contact()
+contact(*args, sep="/"),用/连接
+
+### 解包实参列表
+```python
+list(range(3, 6))            # 附带两个参数的正常调用
+[3, 4, 5]
+args = [3, 6]
+list(range(*args))            # 附带从一个列表解包的参数的调用
+[3, 4, 5]
+```
+### Lambda 表达式
+用于创建小巧的匿名函数
+```python
+def make_incrementor(n):
+    return lambda x: x + n
+
+f = make_incrementor(42)
+f(0)
+
+f(1)
+```
+
+### 编程风格
+[PEP8](a=https://peps.python.org/pep-0008/)
+- 命名规范
+  
+|对象|命名方式|示例|
+|---|---|---|
+|类（Class）|UpperCamelCase|StudentInfo|
+|函数（Function）|lowercase_with_underscores|calculate_price()|
+|方法（Method）|lowercase_with_underscores|get_name()|
+|变量（Variable）|lowercase_with_underscores|student_name|
+|常量（Constant）|全大写，下划线分隔|MAX_SIZE|
+
+- 类的方法中，第一个参数通常命名为 self
+```python
+class StudentInfo:
+
+    def get_name(self):
+        return "小明"
+```
+- 空行：函数和类之间两个空行
+- ASCII字符
+  
+ASCII 是一套给英文字母、数字、基础符号分配编号的编码表。一共 128 个字符（编号 0～127）。**不包含中文、日文、希腊字母等**
