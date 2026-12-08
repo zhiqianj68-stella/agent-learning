@@ -106,6 +106,16 @@ class Color(Enum):
 color=Color(input("enter your choice of red,green,black"))
 ```
 
+### strip()
+`strip()` 是 Python 字符串（`str`）的内置方法。默认去掉：空格、制表符 `\t`、换行 `\n`、回车 `\r` 等.还可以传参数，指定要删掉哪些字符：
+```python
+weapon = "--bow--"
+print(weapon.strip("-"))  # 输出 "bow"
+```
+- `.strip()`：两头删
+- `.lstrip()`：只删左边
+- `.rstrip()`：只删右边
+
 ### 定义函数
 ```python
 >>> def fib(n):
@@ -279,3 +289,70 @@ class StudentInfo:
 - ASCII字符
   
 ASCII 是一套给英文字母、数字、基础符号分配编号的编码表。一共 128 个字符（编号 0～127）。**不包含中文、日文、希腊字母等**
+
+## 数据结构
+list.pop(index) 如没有制定index,删除最后一个元素并返回被删除的元素
+list.sort() 排序
+list.reverse() 翻转列表的元素
+list.copy() 浅拷贝
+```python
+>>> a=[2,3]
+>>> b=a.copy()
+>>> b
+[2, 3]
+>>> b.insert(2,5)
+>>> b
+[2, 3, 5]
+>>> a
+[2, 3]
+```
+
+insert, remove 或 sort 等仅修改列表的方法都不会打印返回值 -- 它们返回默认值 None。
+
+### 用列表实现堆栈
+先进后出
+### 用列表实现队列
+先进先出
+使用 collections.deque，可以快速从两端添加或删除元素。
+```python
+from collections import deque
+queue = deque(["E","j","m"])
+queue.append("T") #加在右侧
+queue.appendleft("Y") #加在左侧
+queue.extendleft("Z") #加在左侧
+queue.popleft() #把最左侧的元素拿走
+rotate(n=1, /) #向右循环移动 n 步。 如果 n 是负数，就向左循环。
+```
+### 列表推导式
+- for循环
+- ```python
+    squares = list(map(lambda x: x**2, range(10)))
+    ```
+    等价于
+    ```python
+    squares = [x**2 for x in range(10)]
+    ```
+- 简洁的写法
+    ```python
+    [(x, y) for x in [1,2,3] for y in [3,1,4] if x != y]
+    ```
+- 平铺嵌套列表
+    ```python
+    vec = [[1,2,3], [4,5,6], [7,8,9]]
+    [num for elem in vec for num in elem]
+    [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    ```
+- 倒置矩阵，行列对换
+    ```python
+    matrix = [
+    [1, 2, 3, 4],
+    [5, 6, 7, 8],
+    [9, 10, 11, 12],
+    ]
+    [[row[i] for row in matrix] for i in range(4)]
+    #输出 [[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]
+
+    list(zip(*matrix))
+    #输出[(1, 5, 9), (2, 6, 10), (3, 7, 11), (4, 8, 12)]
+    ```
+- **zip()** : 行列对换
