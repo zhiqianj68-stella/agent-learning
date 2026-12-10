@@ -433,3 +433,82 @@ for a,b in enumerate(k):
 | 短路运算 | 满足条件后停止求值 |
 | 非布尔值返回 | `and`、`or` 返回实际操作数 |
 | `:=` | 表达式中赋值 |
+## 模块
+### 脚本
+文本编辑器代替解释器，**执行文件中的输入内容**。随着程序越来越长，为了方便维护，最好把脚本拆分成多个文件。
+
+好处：不同程序调用同一个函数时，不用把函数定义复制到各个程序。
+
+将函数写在一个.py文件，要用的时候，在该目录打开终端（**Shift+右键**），打开终端，进行
+```python
+import fibo
+fib=fibo.fib
+
+或者
+from fibo import fib,fib1 #一步到位载入模块
+
+可以导入模块内定义的所有名称：#一般情况下，不建议从模块或包内导入 *，因为，这项操作经常让代码变得难以理解。
+from fibo import *
+
+```
+在引入后面加入 `as`重命名
+### 模块详解
+从 `.pyc` 文件读取的程序不比从 `.py` 读取的执行速度快，.pyc 文件只是加载速度更快。
+### 标准模块
+给一些虽并非语言核心但却内嵌的操作提供接口：效率、给操作系统基础操作例如系统调用提供接口
+
+`sys`模块被内嵌到每一个python解释器中
+
+变量 `sys.path` 是字符串列表，用于确定解释器的模块搜索路径。
+### dir() 函数
+内置函数 dir() 用于查找模块定义的名称。返回结果是经过排序的字符串列表
+- `dir(某个模块)`：**只看这一个模块里面有什么名字**，不是列出系统全部模块。
+- `dir()` 不能获取 Python 全部已安装模块的列表
+- `dir()` 主要用于交互式调试，输出是方便人查看的名称集合，不一定完整精确；它不会扫描磁盘去找所有模块。
+    ```python
+    mod.py
+    pi = 3.1415926
+
+    def sin(x):
+        return x
+
+    def cos(x):
+        return x
+
+    class Circle:
+        pass
+    ```
+    ```python
+    import mod
+    print(dir(mod))
+    ```
+    输出：
+    ```python
+    ['Circle', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'cos', 'pi', 'sin']
+    ```
+    - `pi`、`sin`、`cos`、`Circle`：是**你自己写进去的名字**，常量、函数、类；
+    - 一堆带双下划线 `__xxx__` 的：是 Python 自动给这个模块加上的内置元信息，不是你手动写的。
+- `dir(mod)` 的作用就是：列出模块 `mod` 这个对象上所有可以访问的属性名称。
+### 包
+#### 省事导入，一次导入多个
+```python
+__all__ = ["echo", "surround", "reverse"]
+from sound.effects import *
+#只导入了上面三个模块
+```
+#### 相对导入
+`.` = 当前所在包；`..` = 往上一层包；不能跨到包外面。
+```python
+1. from . import echo
+# . 代表【当前这个文件所在的包】：也就是 sound.effects
+# 等价于 from sound.effects import echo
+
+2. from .. import formats
+# .. 代表【上一级包】：sound（effects 的父包）
+# 等价于 from sound import formats
+
+3. from ..filters import equalizer
+# .. → sound，然后进到 filters 子包，导入 equalizer
+# 等价于 from sound.filters import equalizer
+
+```
