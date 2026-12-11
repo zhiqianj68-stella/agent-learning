@@ -512,3 +512,12 @@ from sound.effects import *
 # 等价于 from sound.filters import equalizer
 
 ```
+## 输入输出
+### 输出
+####  格式化字符串字面值
+要在字符串开头的引号/三引号前添加 f 或 F 。在这种字符串中，可以在 { 和 } 字符之间输入引用的变量，或字面值的 Python 表达式。
+```python
+year = 2016
+event = 'Referendum'
+f'Results of the {year} {event}'
+```
