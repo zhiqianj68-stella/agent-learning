@@ -521,3 +521,38 @@ year = 2016
 event = 'Referendum'
 f'Results of the {year} {event}'
 ```
+str() 函数返回供人阅读的值，repr() 则生成适于解释器读取的值
+```python
+s = 'Hello, world.'
+str(s)
+'Hello, world.'
+repr(s)
+"'Hello, world.'"
+```
+#### 字符串的 format() 方法
+花括号中的数字表示传递给 str.format() 方法的对象所在的位置。
+
+str.format() 方法中使用关键字参数名引用值。
+```python
+>>> print('We are the {} who say "{}!"'.format('knights', 'Ni'))
+>>> print('We are the {0} who say "{1}!"'.format('knights', 'Ni'))
+We are the knights who say "Ni!"
+
+>>> print('We are the {1} who say "{0}!"'.format('knights', 'Ni'))
+We are the Ni! who say "knights"
+
+>>> print('This {food} is {adjective}.'.format(
+      food='spam', adjective='absolutely horrible'))
+This spam is absolutely horrible.
+#上面的位置参数和关键词参数可以组合使用
+```
+可以通过将 table 字典作为采用 ** 标记的关键字参数传入来实现。
+```python
+>>> table = {'Sjoerd': 4127, 'Jack': 4098, 'Dcab': 8637678}
+>>> print('Jack: {Jack:d}; Sjoerd: {Sjoerd:d}; Dcab: {Dcab:d}'.format(**table))
+Jack: 4098; Sjoerd: 4127; Dcab: 8637678
+```
+```python
+{0:2d} {1:3d} {2:4d}'.format(x, x*x, x*x*x)
+```
+`2d`、`3d`、`4d` 是 **Python format 格式化里的格式说明符**：,：**总占位宽度（字符数）**，不够宽就左边补空格，右对齐。
