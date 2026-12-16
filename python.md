@@ -515,7 +515,7 @@ from sound.effects import *
 ## 输入输出
 ### 输出
 ####  格式化字符串字面值
-要在字符串开头的引号/三引号前添加 f 或 F 。在这种字符串中，可以在 { 和 } 字符之间输入引用的变量，或字面值的 Python 表达式。
+要在字符串开头的引号/三引号前添加 f 或 F 。通过 {expression} 表达式，把 Python 表达式的值添加到字符串内。Python 表达式。
 ```python
 year = 2016
 event = 'Referendum'
@@ -556,3 +556,55 @@ Jack: 4098; Sjoerd: 4127; Dcab: 8637678
 {0:2d} {1:3d} {2:4d}'.format(x, x*x, x*x*x)
 ```
 `2d`、`3d`、`4d` 是 **Python format 格式化里的格式说明符**：,：**总占位宽度（字符数）**，不够宽就左边补空格，右对齐。
+
+### 读写文件
+#### open()
+```python
+f = open('workfile', 'w')
+```
+第二个参数是描述文件使用方式字符的字符串，mode
+
+|mode|format|
+|----|----|
+|r|只读（默认）|
+|w|只写|
+|a|打开文件并追加内容|
+|r+|打开文件进行读写|
+
+#### 处理文件对象时，最好使用 with 关键词
+
+- 优点：子句体结束后，文件会正确关闭，不用使用 f.close() 关闭文件，释放文件资源
+  
+```python
+with open('workfile') as f:
+    read_data = f.read()
+
+# 我们可以检测文件是否已被自动关闭。
+f.closed #True
+```
+
+#### 文件对象的方法
+- `f.read(size)` ，size是可选参数，省略 size 或 size 为负数时，读取并返回整个文件的内容
+- `f.readline()`,从文件中读取单行数据，字符串末尾保留换行符 (\n)，只有在文件不以换行符结尾时，文件的最后一行才会省略换行符。
+- `f.write(string)`
+- `f.seek(offset, whence)` 可以改变文件对象的位置。通过向参考点添加 offset 计算位置；参考点由 whence 参数指定。
+  
+|whence 值|参考起点|
+|----|----|
+|0|文件开头（默认）|
+|1|当前指针所在位置|
+|2|文件末尾|
+
+#### 使用 json 保存结构化数据
+|JSON|Python|
+|----|----|
+|object -- 对象|dict|
+|array|list -- 列表|
+|string|str|
+|number (int)|int|
+|number (real)|float|
+|true|True|
+|false|False|
+|null|None|
+
+备注 JSON 文件必须以 UTF-8 进行编码，这是 文本文件 的默认编码格式。

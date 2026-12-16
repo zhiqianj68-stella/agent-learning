@@ -93,3 +93,23 @@ print(calculator.numbers) #[1, 2, 3]
 |----|----|----|
 |numbers.append(4)|修改原列表对象|是|
 |numbers = [7, 8, 9]|让变量名指向新列表|否|
+
+8.编程练习 [前八章](./first8.py)
+#### 01
+去重并排序:
+```python
+unique_prices = sorted(set(prices))
+```
+
+筛选价格大于等于100的元素,使用列表推导式,而不是遍历中删除元素，可能导致某些元素被跳过。
+```
+filtered_prices = [price for price in unique_prices if price >= 100]
+```
+#### 02 定义完函数要调用
+```python
+result = analyze_scores(scores)
+print(result)
+
+passed = sum(1 for score in scores if score >= 60)
+```
+
