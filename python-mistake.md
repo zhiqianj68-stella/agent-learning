@@ -113,3 +113,17 @@ print(result)
 passed = sum(1 for score in scores if score >= 60)
 ```
 
+# 异常
+```python
+try:
+    int("abc")
+except ValueError as e:
+    print(type(e).__name__)
+```
+正常输出：
+```python
+ValueError
+```
+- e：捕获到的异常对象。 #invalid literal for int() with base 10: 'abc'
+- type(e)：获取异常对象所属的类型。 #<class 'ValueError'>
+- type(e).__name__：获取类型名称，结果是字符串 "ValueError"。

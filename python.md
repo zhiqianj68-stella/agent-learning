@@ -465,6 +465,7 @@ from fibo import *
 - `dir(某个模块)`：**只看这一个模块里面有什么名字**，不是列出系统全部模块。
 - `dir()` 不能获取 Python 全部已安装模块的列表
 - `dir()` 主要用于交互式调试，输出是方便人查看的名称集合，不一定完整精确；它不会扫描磁盘去找所有模块。
+- 
     ```python
     mod.py
     pi = 3.1415926
@@ -478,25 +479,34 @@ from fibo import *
     class Circle:
         pass
     ```
+
     ```python
     import mod
     print(dir(mod))
     ```
+
     输出：
+
     ```python
     ['Circle', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'cos', 'pi', 'sin']
     ```
+
     - `pi`、`sin`、`cos`、`Circle`：是**你自己写进去的名字**，常量、函数、类；
     - 一堆带双下划线 `__xxx__` 的：是 Python 自动给这个模块加上的内置元信息，不是你手动写的。
 - `dir(mod)` 的作用就是：列出模块 `mod` 这个对象上所有可以访问的属性名称。
+
 ### 包
+
 #### 省事导入，一次导入多个
+
 ```python
 __all__ = ["echo", "surround", "reverse"]
 from sound.effects import *
 #只导入了上面三个模块
 ```
+
 #### 相对导入
+
 `.` = 当前所在包；`..` = 往上一层包；不能跨到包外面。
 ```python
 1. from . import echo
@@ -512,16 +522,22 @@ from sound.effects import *
 # 等价于 from sound.filters import equalizer
 
 ```
+
 ## 输入输出
+
 ### 输出
+
 ####  格式化字符串字面值
+
 要在字符串开头的引号/三引号前添加 f 或 F 。通过 {expression} 表达式，把 Python 表达式的值添加到字符串内。Python 表达式。
+
 ```python
 year = 2016
 event = 'Referendum'
 f'Results of the {year} {event}'
 ```
 str() 函数返回供人阅读的值，repr() 则生成适于解释器读取的值
+
 ```python
 s = 'Hello, world.'
 str(s)
@@ -529,10 +545,13 @@ str(s)
 repr(s)
 "'Hello, world.'"
 ```
+
 #### 字符串的 format() 方法
+
 花括号中的数字表示传递给 str.format() 方法的对象所在的位置。
 
 str.format() 方法中使用关键字参数名引用值。
+
 ```python
 >>> print('We are the {} who say "{}!"'.format('knights', 'Ni'))
 >>> print('We are the {0} who say "{1}!"'.format('knights', 'Ni'))
@@ -546,22 +565,29 @@ We are the Ni! who say "knights"
 This spam is absolutely horrible.
 #上面的位置参数和关键词参数可以组合使用
 ```
+
 可以通过将 table 字典作为采用 ** 标记的关键字参数传入来实现。
+
 ```python
 >>> table = {'Sjoerd': 4127, 'Jack': 4098, 'Dcab': 8637678}
 >>> print('Jack: {Jack:d}; Sjoerd: {Sjoerd:d}; Dcab: {Dcab:d}'.format(**table))
 Jack: 4098; Sjoerd: 4127; Dcab: 8637678
 ```
+
 ```python
 {0:2d} {1:3d} {2:4d}'.format(x, x*x, x*x*x)
 ```
+
 `2d`、`3d`、`4d` 是 **Python format 格式化里的格式说明符**：,：**总占位宽度（字符数）**，不够宽就左边补空格，右对齐。
 
 ### 读写文件
+
 #### open()
+
 ```python
 f = open('workfile', 'w')
 ```
+
 第二个参数是描述文件使用方式字符的字符串，mode
 
 |mode|format|
@@ -584,6 +610,7 @@ f.closed #True
 ```
 
 #### 文件对象的方法
+
 - `f.read(size)` ，size是可选参数，省略 size 或 size 为负数时，读取并返回整个文件的内容
 - `f.readline()`,从文件中读取单行数据，字符串末尾保留换行符 (\n)，只有在文件不以换行符结尾时，文件的最后一行才会省略换行符。
 - `f.write(string)`
@@ -596,6 +623,7 @@ f.closed #True
 |2|文件末尾|
 
 #### 使用 json 保存结构化数据
+
 |JSON|Python|
 |----|----|
 |object -- 对象|dict|
@@ -608,3 +636,237 @@ f.closed #True
 |null|None|
 
 备注 JSON 文件必须以 UTF-8 进行编码，这是 文本文件 的默认编码格式。
+
+## 错误与异常
+
+### 两类错误
+
+#### 1.语法错误 SyntaxError
+
+解析错误，代码写错了，要加冒号没加等问题
+
+#### 2.异常
+
+代码语法正确，但是运行过程中出现问题。
+
+|异常类型|常见原因|
+|----|----|
+|SyntaxError|语法错误|
+|NameError|使用了未定义的变量|
+|TypeError|操作或函数参数类型不合适|
+|ValueError|类型合适，但值不合适|
+|ZeroDivisionError|除数为 0|
+|IndexError|列表索引越界|
+|KeyError|字典中不存在对应的键|
+|FileNotFoundError|文件不存在|
+|AttributeError|对象没有对应属性或方法|
+
+```python
+int("hello")
+#ValueError:类型对，但具体值不合适。
+```
+
+```python
+"hello" + 10 
+#TypeError：类型不对。
+```
+
+### 异常的处理 try...except：
+
+```python
+try:
+    num = int(input("请输入一个数字："))
+    result = 100 / num
+
+except ValueError:
+    print("输入的不是整数")
+
+except ZeroDivisionError:
+    print("不能输入 0")
+
+else:
+    print(f"计算结果：{result}")
+
+finally:
+    print("程序执行结束")
+```
+
+|关键字|作用|
+|----|----|
+|try|放置可能发生异常的代码|
+|except|捕获并处理异常|
+|else|没有发生异常时执行|
+|finally|无论是否发生异常都会执行|
+
+### raise：主动触发异常
+
+```python
+def check_age(age):
+    if age < 0:
+        raise ValueError("年龄不能小于 0")
+
+    print(f"年龄是：{age}")
+
+
+check_age(-5)
+```
+
+raise 相当于主动告诉 Python：这个输入不符合要求，应该抛出异常。
+
+### finally 和 with：资源清理
+
+```python
+f = open("data.txt", "r")
+
+try:
+    content = f.read()
+finally:
+    f.close()
+
+#更简便
+with open("data.txt", "r") as f:
+    content = f.read()
+```
+
+finally 和 with 确保离开代码块，文件会自动关闭
+
+### 用注释细化异常情况
+
+add_note()，开发者手动给异常添加一条补充说明、
+
+```python
+try:
+    raise ValueError("invalid value")
+
+except Exception as e:
+    e.add_note("读取用户输入的数据时发生错误")
+    raise
+```
+
+### Python 的异常继承关系可以简化为
+
+```plain text
+BaseException
+├── Exception  #日常程序异常的主要基类
+│   ├── ValueError
+│   ├── TypeError
+│   ├── ZeroDivisionError
+│   └── ...
+├── KeyboardInterrupt #键盘中断异常,用户想让程序停下来 ctrl+c
+└── SystemExit #系统退出异常,程序主动请求结束运行
+```
+
+## 类
+
+把一类事物共有的数据和功能组织在一起的一种方式。
+
+### 名称和对象
+
+```python
+a=[1,2,3]
+b=a
+#a和b是名称，[1,2,3]是对象
+```
+
+关注可变对象类型，如list,dict,set,
+
+### 名称管理机制
+
+作用域访问顺序，由内到外 **LEGB**
+
+1. L — Local（局部作用域）
+   当前函数内部。
+2. E — Enclosing（外层函数作用域）
+   外层函数，从最近的一层开始向外寻找。
+3. G — Global（全局作用域）
+   当前模块的全局命名空间。
+4. B — Built-in（内置作用域）
+   Python 内置命名空间。
+从 L 到 B 依次查找，找到名称后就停止。
+
+### 认识类
+
+- 类（Class）：模板、类型。
+- 实例（Instance）：根据类创建出来的具体对象。
+
+- 类变量：适合所有实例共享的数据。
+- 实例变量：适合每个实例独立的数据。
+- 列表、字典等可变对象，如果每个实例需要独立使用，应当放在 __init__() 中创建。
+  
+```python
+class Student:
+    def __init__(self, name, age):
+        self.name = name  # 设置实例属性
+        self.age = age
+
+# 创建实例时，自动调用 __init__()
+student1 = Student("小明", 20)
+student2 = Student("小红", 21)
+
+print(student1.name)  # 小明
+print(student1.age)   # 20
+
+print(student2.name)  # 小红
+print(student2.age)   # 21
+```
+
+### 迭代器
+
+for循环，Python 在幕后使用了迭代器。
+
+```python
+numbers = [1, 2, 3]
+
+it = iter(numbers)
+
+print(next(it))
+print(next(it))
+print(next(it))
+```
+
+|函数|作用|
+|----|----|
+|iter()|获取一个迭代器|
+|next()|获取迭代器的下一个元素|
+
+每调用一次 next()，就向后读取一个元素。当所有元素读取完毕，再调用 next() 就会引发 StopIteration 异常。
+
+|概念|含义|示例|
+|----|----|----|
+|可迭代对象|可以通过 iter() 获取迭代器|list、str、dict|
+|迭代器|可以通过 next() 逐个获取元素|iter(list) 的返回值|
+
+### 生成器
+
+#### yield 和 return 有什么区别
+
+- return：结束函数执行，并返回结果；函数执行结束后不会继续运行。
+- yield：返回一个值，并暂停函数执行，保留当前状态；下次调用 next() 时从暂停的位置继续执行。
+- 包含 yield 的函数称为生成器函数，调用它会返回一个生成器对象，而不是立即执行完整函数。
+
+#### 生成器有什么实际用途
+
+- 节省内存：不需要一次性生成和保存所有数据，而是按需产生数据。
+- 处理大量数据：例如逐条读取大型文件、处理大量记录。
+- 数据流处理：可以连续产生数据，供后续程序逐步处理。
+
+#### 常用操作
+
+- yield：产生一个值，并暂停执行。
+- next(g)：获取生成器的下一个值。
+- for：可以直接遍历生成器，直到数据耗尽。
+- 数据耗尽后，再调用 next() 会触发 StopIteration 异常。
+
+#### 生成器表达式
+
+```python
+numbers = (x * x for x in range(5))
+```
+
+|对比|列表推导式|生成器表达式|
+|----|----|----|
+|符号|[]|()|
+|结果|列表|生成器对象|
+|计算|创建时生成全部元素|按需生成|
+|内存|通常占用更多|通常更节省|
+
