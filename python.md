@@ -810,6 +810,10 @@ print(student2.name)  # 小红
 print(student2.age)   # 21
 ```
 
+### 继承
+子承父业、子承爷业
+
+
 ### 迭代器
 
 for循环，Python 在幕后使用了迭代器。
