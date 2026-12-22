@@ -1,9 +1,11 @@
 # 前八节
+
 1.Python不需要提前声明变量类型，变量类型是动态的，可以在运行时改变。
 
 2.Python变量本质是对变量的引用
 
 3.创建新的引用
+
 ```Python
 a = [1,2,3]
 b = a
@@ -14,6 +16,7 @@ print(a)
 ```
 
 4.循环与else
+
 ```python
 for i in range(5):
     if i == 3:
@@ -23,9 +26,11 @@ else:
 
 print("程序结束")
 ```
+
 else 与 for 同级，循环正常结束才会输出"循环正常结束"
 
 5.默认参数只在函数定义时创建一次
+
 ```python
 def add_item(item, items=[]):
     items.append(item)
@@ -44,11 +49,14 @@ print(a is b) #TRUE,a 和 b 不只是内容相同，它们实际上引用的是�
 6.字典的键不能重复
 
 当同一个键出现多次时，后面的值覆盖前面的值。
+
 ```python
 data = {"a": 1, "b": 2, "a": 3}
 print(data) # {"a": 3, "b": 2}
 ```
+
 7.
+
 ```python
 import calculator
 
@@ -57,19 +65,23 @@ value = 200
 print(calculator.value)
 print(value)
 ```
+
 这里存在两个独立的命名空间：
+
 - calculator.value：属于 calculator 模块。
 - value：属于 main 模块。
   
 ```python
 from calculator import value
 ```
+
 将 calculator 模块中的 value 对象绑定到当前模块的名字 value 上,不会改变 calculator.value。
 
 ```python
 # calculator.py
 numbers = [1, 2, 3]
 ```
+
 ```python
 # main.py
 import calculator
@@ -80,6 +92,7 @@ numbers.append(4)
 print(numbers) #[1, 2, 3,4]
 print(calculator.numbers) #[1, 2, 3,4]
 ```
+
 ```python
 import calculator
 from calculator import numbers
@@ -89,23 +102,29 @@ numbers = [7, 8, 9]
 print(numbers) #[7, 8, 9]
 print(calculator.numbers) #[1, 2, 3]
 ```
+
 |操作|作用|是否影响原模块|
 |----|----|----|
 |numbers.append(4)|修改原列表对象|是|
 |numbers = [7, 8, 9]|让变量名指向新列表|否|
 
 8.编程练习 [前八章](./first8.py)
+
 #### 01
 去重并排序:
+
 ```python
 unique_prices = sorted(set(prices))
 ```
 
 筛选价格大于等于100的元素,使用列表推导式,而不是遍历中删除元素，可能导致某些元素被跳过。
-```
+
+```python
 filtered_prices = [price for price in unique_prices if price >= 100]
 ```
+
 #### 02 定义完函数要调用
+
 ```python
 result = analyze_scores(scores)
 print(result)
@@ -114,6 +133,7 @@ passed = sum(1 for score in scores if score >= 60)
 ```
 
 # 异常
+
 ```python
 try:
     int("abc")
@@ -127,3 +147,67 @@ ValueError
 - e：捕获到的异常对象。 #invalid literal for int() with base 10: 'abc'
 - type(e)：获取异常对象所属的类型。 #<class 'ValueError'>
 - type(e).__name__：获取类型名称，结果是字符串 "ValueError"。
+
+# W3CHOOL
+
+1. 返回字符串中第一个字符的正确语法 **x = "Hello"[0]**
+2. 在 Python 中输出变量或对象类型的正确语法 **print(type(x))** 
+3. 返回大写形式的字符串 **upper()**  
+4. 去除首尾空白
+   **strip()**
+
+# test.sanfoundry.com
+
+1.complex number 复数
+
+complex() ,或者j和J结尾
+
+2.字符串格式化
+
+|符号|含义|
+|----|----|
+|%d|整数格式化|
+|%f|浮点数格式化|
+|%s|字符串格式化|
+|%5d|整数占据至少 5 个字符宽度，默认**右**对齐|
+|%**-5d**|整数占据至少 5 个字符宽度，**左**对齐|
+
+**多出来的字符宽度是用空格补齐，而不是0**
+
+Python 旧式 % 字符串格式化：宽度、精度、对齐和填充
+
+```python
+>>> x = 3.3456789
+>>> print('%-6.2f | %05.2f | %+06.1f' % (x, x, x))
+3.35   | 03.35 | +003.3
+```
+
+|符号|作用|
+|----|----|
+|-|左对齐|
+|+|强制显示正负号|
+|0|使用零填充|
+|6|最小字符宽度|
+|.2|保留两位小数|
+|f|浮点数格式|
+
+3.指数运算
+
+```python
+>>> 2**2**3
+256
+>>> (2**2)**3
+64
+```
+
+4.符号运算
+- `&`：两位都为 1 才得 1（像交集）
+- `|`：任一位为 1 就得 1（像并集）
+- `^`：两位不同才得 1
+  
+机器存储的是二进制，所以我们计算的时候要把十进制变为二进制来计算
+
+```python
+>>> 12&15
+12
+```
